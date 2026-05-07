@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange — Riverdale Build & Construct Discovery &amp; Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bc-navy: #0D1B4B;
+    --bc-blue: #1E40C8;
+    --bc-sky: #3A8BFF;
+    --bc-sky-light: rgba(58,139,255,0.12);
+    --bc-navy-mid: #162358;
+    --bc-navy-light: #1e2f6b;
+    --bc-white: #ffffff;
+    --bc-off-white: #F4F6FB;
+    --bc-text: #1a2340;
+    --bc-muted: #5a6a8a;
+    --bc-border: #dde4f0;
+    --bc-success: #10b981;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bc-off-white);
+    color: var(--bc-text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── Recording Banner ── */
+  .recording-banner {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bc-navy);
+    padding: 11px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(13,27,75,0.25);
+  }
+  .recording-banner .dot {
+    width: 9px; height: 9px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse 1.8s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .recording-banner span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.02em;
+  }
+  .recording-banner a {
+    color: var(--bc-sky);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .recording-banner a:hover { color: #ffffff; }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--bc-navy);
+    padding: 28px 48px 0;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .header-logo img {
+    height: 38px;
+    width: auto;
+    display: block;
+  }
+  .header-meta {
+    text-align: right;
+  }
+  .header-meta .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bc-sky);
+    margin-bottom: 4px;
+  }
+  .header-meta .date {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--bc-navy);
+    padding: 56px 48px 64px;
+  }
+  .hero-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(58,139,255,0.15);
+    border: 1px solid rgba(58,139,255,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bc-sky);
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--bc-sky), #7cb9ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Section Scaffolding ── */
+  .section {
+    padding: 64px 48px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bc-blue);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--bc-navy);
+    margin-bottom: 36px;
+    line-height: 1.25;
+  }
+
+  /* ── Pain Points ── */
+  .challenges-section {
+    background: var(--bc-off-white);
+    padding: 64px 48px;
+  }
+  .challenge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .challenge-item {
+    display: flex;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .challenge-item:hover {
+    border-color: var(--bc-sky);
+    box-shadow: 0 4px 24px rgba(58,139,255,0.1);
+    transform: translateY(-2px);
+  }
+  .challenge-icon {
+    width: 46px; height: 46px;
+    background: var(--bc-sky-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .challenge-body {}
+  .challenge-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bc-navy);
+    margin-bottom: 6px;
+  }
+  .challenge-desc {
+    font-size: 14px;
+    color: var(--bc-muted);
+    line-height: 1.65;
+  }
+
+  /* ── Demo Tabs ── */
+  .demo-section {
+    background: #ffffff;
+    padding: 64px 48px;
+  }
+  .tabs-wrapper {
+    border: 1px solid var(--bc-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tab-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--bc-off-white);
+    border-bottom: 1px solid var(--bc-border);
+    gap: 0;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bc-muted);
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .tab-btn:hover { color: var(--bc-blue); background: rgba(30,64,200,0.04); }
+  .tab-btn.active {
+    color: var(--bc-blue);
+    border-bottom-color: var(--bc-blue);
+    background: #ffffff;
+  }
+  .tab-panel { display: none; padding: 36px 32px; }
+  .tab-panel.active { display: block; }
+  .tab-panel h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--bc-navy);
+    margin-bottom: 18px;
+  }
+  .tab-panel ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tab-panel ul li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--bc-text);
+    line-height: 1.6;
+  }
+  .tab-panel ul li::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--bc-sky);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ── Pricing ── */
+  .pricing-section {
+    background: var(--bc-off-white);
+    padding: 64px 48px;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .pricing-card {
+    background: #ffffff;
+    border: 1px solid var(--bc-border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .pricing-card.highlight {
+    border-color: var(--bc-blue);
+    background: linear-gradient(135deg, rgba(30,64,200,0.04), rgba(58,139,255,0.06));
+  }
+  .pricing-card .price-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bc-muted);
+    margin-bottom: 12px;
+  }
+  .pricing-card .price-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--bc-navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pricing-card .price-period {
+    font-size: 12px;
+    color: var(--bc-muted);
+    margin-bottom: 14px;
+  }
+  .pricing-card .price-desc {
+    font-size: 13px;
+    color: var(--bc-muted);
+    line-height: 1.55;
+  }
+  .pricing-note {
+    background: linear-gradient(135deg, var(--bc-navy), var(--bc-navy-light));
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pricing-note .note-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .pricing-note p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.65;
+  }
+  .pricing-note strong { color: #ffffff; }
+
+  /* ── Recording Section ── */
+  .recording-section {
+    background: #ffffff;
+    padding: 64px 48px;
+  }
+  .recording-card {
+    background: linear-gradient(135deg, var(--bc-navy) 0%, var(--bc-navy-light) 100%);
+    border-radius: var(--radius);
+    padding: 44px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .recording-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(58,139,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .recording-card .rec-icon {
+    width: 60px; height: 60px;
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 20px;
+  }
+  .recording-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .recording-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 28px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .rec-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bc-blue);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: var(--radius-sm);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .rec-btn:hover {
+    background: #1535a8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,64,200,0.4);
+  }
+
+  /* ── Next Steps ── */
+  .nextsteps-section {
+    background: var(--bc-navy);
+    padding: 64px 48px;
+  }
+  .nextsteps-section .section-label { color: var(--bc-sky); }
+  .nextsteps-section .section-title { color: #ffffff; margin-bottom: 36px; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .step-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(58,139,255,0.4);
+  }
+  .step-number {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bc-sky);
+    margin-bottom: 10px;
+  }
+  .step-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: #080f2b;
+    padding: 48px;
+  }
+  .footer-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo img { height: 32px; width: auto; }
+  .footer-contact {
+    text-align: right;
+  }
+  .footer-contact .contact-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+  .footer-contact .contact-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .footer-contact .contact-links {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+  .footer-contact .contact-links a {
+    font-size: 13px;
+    color: var(--bc-sky);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .footer-contact .contact-links a:hover { color: #ffffff; }
+  .footer-bottom {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+  }
+
+  /* ── Fade-in Animations ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .section, .attendees-section, .challenges-section, .demo-section,
+    .pricing-section, .recording-section, .nextsteps-section, footer,
+    .hero, .site-header { padding-left: 20px; padding-right: 20px; }
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .header-meta { text-align: left; }
+    .tab-btn { padding: 11px 13px; font-size: 12px; }
+    .footer-top { flex-direction: column; }
+    .footer-contact { text-align: left; }
+    .footer-contact .contact-links { justify-content: flex-start; }
+    .recording-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Recording Banner -->
+<div class="recording-banner">
+  <div class="dot"></div>
+  <span>This call was recorded —</span>
+  <a href="https://copilot.clari.com/guest/sharedCall/69fc842a03fbf7346b933349" target="_blank" rel="noopener">Watch the full recording →</a>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-0.01em;">BigChange</span>
+    </div>
+    <div class="header-meta">
+      <div class="label">Discovery &amp; Demonstration</div>
+      <div class="date">Riverdale Build &amp; Construct · 2025</div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero" style="padding-left:0;padding-right:0;padding-top:48px;">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Field Service Management</div>
+      <h1>A Smarter Way to Run <span>Riverdale</span></h1>
+      <p class="hero-sub">Everything we covered in today's discovery and demonstration — your current challenges, the features we walked through, indicative pricing, and your next steps.</p>
+    </div>
+  </div>
+</header>
+
+<!-- Challenges -->
+<section class="challenges-section">
+  <div style="max-width:1060px;margin:0 auto;">
+    <div class="section-label fade-up">Discovery</div>
+    <div class="section-title fade-up">Your Current Challenges</div>
+    <div class="challenge-list">
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">💻</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Everything Sits on One Person's Laptop</div>
+          <div class="challenge-desc">All job folders, work orders, and information currently live on Sean's personal laptop. There's no shared access — if Sean takes holiday or leaves, the business can't function independently. Riverdale needs a centralised system that is the business, not tied to any one individual.</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">📱</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Jobs Dispatched via WhatsApp &amp; Trello</div>
+          <div class="challenge-desc">Engineers currently receive job details through WhatsApp messages and a free version of Trello. There's no structured job sheet, no formal workflow, and no single source of truth for what's been assigned, started, or completed.</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">📸</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Photo Evidence Is Unstructured &amp; Unreferenced</div>
+          <div class="challenge-desc">Engineers send photos back via WhatsApp, often without referencing which job they relate to. Sean then has to sift through hundreds of images and manually upload them — a time-consuming and error-prone process that risks pictures getting lost or misattributed.</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">📋</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Manual Job Tracking &amp; Missed Follow-Ups</div>
+          <div class="challenge-desc">Incomplete jobs — for example, an extractor fan that couldn't be done on the day — get noted on a personal tracker and often get lost. There's no automated way to flag jobs that need revisiting, raising the risk of SLA breaches and missed returns.</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">📧</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Work Orders Come In by Email, Logged Manually</div>
+          <div class="challenge-desc">All incoming work from housing associations and councils arrives via email. Sean manually creates a job folder on his computer and transfers the details across — a process that doesn't scale as job volume grows (approximately 500 work orders received since February).</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">🏠</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Wasted Journeys — No Tenant Confirmation Process</div>
+          <div class="challenge-desc">Without automated appointment confirmations, engineers regularly arrive at properties to find no one home. There's no current mechanism to send reminders, get tenants to confirm their slot, or flag unconfirmed bookings at a glance before the working day begins.</div>
+        </div>
+      </div>
+
+      <div class="challenge-item fade-up">
+        <div class="challenge-icon">📦</div>
+        <div class="challenge-body">
+          <div class="challenge-title">Stock &amp; Parts Not Being Tracked</div>
+          <div class="challenge-desc">Riverdale holds stock in a yard and two 40-foot containers — electrical, plumbing, paint and more. There's currently no system to manage or track what's available, what's been used, or what needs reordering, which creates inefficiency as the business scales.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Demo Tabs -->
+<section class="demo-section">
+  <div style="max-width:1060px;margin:0 auto;">
+    <div class="section-label fade-up">Demonstration</div>
+    <div class="section-title fade-up">What We Showed You Today</div>
+    <div class="tabs-wrapper fade-up">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab(event,'tab-app')">📱 Field App</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-schedule')">📅 Scheduling</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-jobs')">📋 Job Management</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-fleet')">🚐 Fleet &amp; Resources</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-alerts')">🔔 Alerts &amp; Automation</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-network')">🔗 BigChange Network</button>
+        <button class="tab-btn" onclick="switchTab(event,'tab-crm')">📁 CRM &amp; Job Folders</button>
+      </div>
+
+      <div id="tab-app" class="tab-panel active">
+        <h3>The Field Engineer App</h3>
+        <ul>
+          <li>Engineers access their full job schedule from any Android or iOS device — company tablet or personal phone</li>
+          <li>You control how far ahead each engineer can see their work, from just the next job all the way to weeks ahead</li>
+          <li>All job details — tenant info, address, notes, attachments and pictures — are available inside the job folder on the device</li>
+          <li>Real-time, two-way communication between office and field: send messages, pre-set response options to make replies quick and easy</li>
+          <li>Engineers can self-allocate nearby unscheduled jobs based on their location and skill set — reducing idle time without office intervention</li>
+          <li>Van checks completed digitally via the app; defects raise automatically in the back office</li>
+          <li>Absence requests submitted from the app go straight to you for approval and block out the schedule automatically</li>
+          <li>Expenses logged on the go with photo receipts; PDF document library accessible in the field (insurance, H&amp;S, etc.)</li>
+          <li>24/7 support from a Leeds-based team — the same for office and field staff</li>
+        </ul>
+      </div>
+
+      <div id="tab-schedule" class="tab-panel">
+        <h3>Scheduling &amp; Dispatch</h3>
+        <ul>
+          <li>Daily, weekly, monthly and list views give you complete visibility of all engineers and jobs at any zoom level</li>
+          <li>Each lane in the daily view represents one engineer; colour-coded tiles show job status at a glance (completed, ongoing, scheduled, problem)</li>
+          <li>Drag-and-drop job allocation — reassign between engineers instantly; the job folder, notes and attachments all move with it</li>
+          <li>Smart scheduling: enter a job and let the system find the right engineer based on their certifications, diary availability and proximity</li>
+          <li>One-click route optimisation for each engineer's day, with the ability to lock time-critical appointments in place</li>
+          <li>Live ETAs based on current traffic displayed on hover, with warnings when travel time won't allow a job to be reached on time</li>
+          <li>Unscheduled jobs sit in a visible queue, sortable by due date or SLA deadline, so nothing falls through the cracks</li>
+          <li>Filtered list view lets you instantly pull reports like "all jobs completed by John in April" or "all unscheduled jobs due by Friday"</li>
+        </ul>
+      </div>
+
+      <div id="tab-jobs" class="tab-panel">
+        <h3>Job Completion &amp; Reporting</h3>
+        <ul>
+          <li>Engineers are prompted through a customisable digital worksheet — questions, photo requirements and result codes are all defined by you</li>
+          <li>Every photo taken on the app is stamped with the date, time, address and GPS coordinates — irrefutable, time-stamped evidence</li>
+          <li>When a job is completed, a full job report is generated automatically and can be emailed to the client or silently stored for review first</li>
+          <li>Automated en-route notifications sent to tenants when an engineer sets off — including a photo of who's arriving and a live ETA link</li>
+          <li>Result codes (e.g. "parts needed", "could not gain access", "need to return") automatically trigger flags and workflows in the back office</li>
+          <li>Flag filters let you instantly view all jobs awaiting parts, all jobs where access was refused, or any other category you define</li>
+          <li>Partial jobs — like an extractor fan that couldn't be completed — are logged directly on the system, never lost in a personal note</li>
+        </ul>
+      </div>
+
+      <div id="tab-fleet" class="tab-panel">
+        <h3>Fleet &amp; Resource Management</h3>
+        <ul>
+          <li>Every vehicle has its own profile — MOT, road tax, insurance, service history and V5 all stored centrally; automatic reminders when renewals are due</li>
+          <li>Vehicle trackers installed by BigChange; device tracking also active for engineers on personal phones — no blind spots</li>
+          <li>Live map view of every vehicle and engineer, with full journey history, stop times and any speeding incidents</li>
+          <li>Driver behaviour scores updated daily — a proactive tool for managing fuel costs and fleet risk</li>
+          <li>Mark territories on the map to visualise coverage areas and spot job clustering in specific regions</li>
+          <li>Engineer profiles hold skills, certifications, accreditations and expiry reminders — the system only offers a job to an engineer with the right qualifications</li>
+          <li>Timesheet reporting gives you an accurate, system-enforced record of hours worked and miles travelled per engineer</li>
+          <li>Job costing built in: engineer hourly rates can be set so every job shows what it cost the business in labour</li>
+        </ul>
+      </div>
+
+      <div id="tab-alerts" class="tab-panel">
+        <h3>Alerts &amp; Automation</h3>
+        <ul>
+          <li>Thousands of trigger options — automate internal notifications or external communications based on any system event</li>
+          <li>Auto-send tenant confirmation emails or texts the moment a job is scheduled, including a photo of the attending engineer</li>
+          <li>24-hour SMS reminder to tenants before their appointment, with a click-to-confirm link — jobs with unconfirmed appointments are visually flagged in the schedule</li>
+          <li>SLA countdown alerts: receive a text or email automatically if a job is at risk of breaching its response window</li>
+          <li>Overdue invoice reminders triggered automatically to your accounts team when payment terms expire</li>
+          <li>Clean air zone alerts sent to office staff whenever a vehicle enters a designated zone</li>
+          <li>Speed alerts sent directly to the driver's device when a defined threshold is exceeded</li>
+          <li>AI-powered email inbox integration in development — the system will read incoming job emails and create work orders automatically</li>
+        </ul>
+      </div>
+
+      <div id="tab-network" class="tab-panel">
+        <h3>BigChange Network</h3>
+        <ul>
+          <li>A built-in subcontractor network of over 800 BigChange users across the UK — searchable by trade and geography</li>
+          <li>Assign jobs directly to network partners; they operate under your paperwork and workflows, so clients see one seamless service</li>
+          <li>Useful for specialist trades — fire and security, electrical contracting, plumbing and heating — particularly as Riverdale expands its geographic coverage</li>
+          <li>List Riverdale's services and accreditations on the network — other BigChange users can offer you work directly</li>
+          <li>A growth channel: as Riverdale scales into new areas, the network provides trusted, vetted resource without the overhead of direct employment</li>
+        </ul>
+      </div>
+
+      <div id="tab-crm" class="tab-panel">
+        <h3>CRM &amp; Centralised Job Folders</h3>
+        <ul>
+          <li>Every client — housing association, council body, or commercial — has their own folder in the CRM with full contact history</li>
+          <li>All jobs ever completed for a property or client are listed and accessible in one place — no more digging through email threads or sub-folders</li>
+          <li>Each job folder contains its own report, photos, signatures, notes and attachments — the complete evidence trail in one click</li>
+          <li>An attachment section within each client folder allows you to store contracts, schedules of rates, correspondence and compliance documents</li>
+          <li>Anyone in the business with the right access permissions can log in and see the full picture — Sean going on holiday no longer puts the business at risk</li>
+          <li>Sage integration available — invoicing workflows can link to your existing accounts setup</li>
+          <li>Different record types for direct clients and subcontractors keep your contact base clean and clearly organised</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing-section">
+  <div style="max-width:1060px;margin:0 auto;">
+    <div class="section-label fade-up">Investment</div>
+    <div class="section-title fade-up">Indicative Pricing</div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <div class="price-label">Platform Fee</div>
+        <div class="price-value">£130</div>
+        <div class="price-period">per month</div>
+        <div class="price-desc">Covers onboarding, setup, and ongoing platform development. Previously a £4,000 upfront cost — now a simple flat monthly fee.</div>
+      </div>
+      <div class="pricing-card highlight fade-up">
+        <div class="price-label">Per User</div>
+        <div class="price-value">£79</div>
+        <div class="price-period">per user / per month</div>
+        <div class="price-desc">Office and field users at the same rate. Vehicle tracking included for field users. All features and support included.</div>
+      </div>
+      <div class="pricing-card fade-up">
+        <div class="price-label">Estimated Total</div>
+        <div class="price-value">~£900</div>
+        <div class="price-period">per month (10 users)</div>
+        <div class="price-desc">Based on 6 field engineers + 4–5 office users. Full access to everything — scheduling, tracking, reporting, CRM, and support.</div>
+      </div>
+    </div>
+    <div class="pricing-note fade-up">
+      <div class="note-icon">💡</div>
+      <p><strong>A note on value:</strong> There isn't a person you could hire at any salary who would have the same impact on your operations as BigChange. This is a list price — once we're at the stage of agreeing terms, Arab will work with you to make sure the numbers make sense for Riverdale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Recording -->
+<section class="recording-section">
+  <div style="max-width:1060px;margin:0 auto;">
+    <div class="section-label fade-up">On Demand</div>
+    <div class="section-title fade-up">Meeting Recording</div>
+    <div class="recording-card fade-up">
+      <div class="rec-icon">🎥</div>
+      <h3>Watch the Full Discovery &amp; Demo</h3>
+      <p>The complete recording of today's session is ready to watch or share — ideal for Gareth and any other stakeholders ahead of the follow-up.</p>
+      <a href="https://copilot.clari.com/guest/sharedCall/69fc842a03fbf7346b933349" class="rec-btn" target="_blank" rel="noopener">
+        ▶ &nbsp;Watch Recording
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Next Steps -->
+<section class="nextsteps-section">
+  <div style="max-width:1060px;margin:0 auto;">
+    <div class="section-label fade-up">What Happens Next</div>
+    <div class="section-title fade-up">Next Steps</div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-number">Step 01</div>
+        <div class="step-title">Share This Document &amp; Recording Internally</div>
+        <div class="step-desc">Share this summary and the call recording with Gareth and any other stakeholders at Riverdale so they can review what was covered ahead of the next session.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-number">Step 02</div>
+        <div class="step-title">Follow-Up Call — Tuesday at 1:00pm</div>
+        <div class="step-desc">Arab will send a calendar invite to the correct email address. Gareth is expected to join. If he's seen the recording, we can go straight to Q&amp;A and pricing — if not, Arab can walk through the demo again.</div>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-number">Step 03</div>
+        <div class="step-title">Agree User Numbers &amp; Build a Proposal</div>
+        <div class="step-desc">Once everyone is aligned, Arab will put together a tailored proposal based on Riverdale's exact headcount — office and field — with the best package he can offer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#ffffff;letter-spacing:-0.01em;">BigChange</span>
+      </div>
+      <div class="footer-contact">
+        <div class="contact-name">Arab Ismail</div>
+        <div class="contact-role">Account Executive · BigChange</div>
+        <div class="contact-links">
+          <a href="tel:07495560046">07495 560046</a>
+          <a href="mailto:arab.ismail@bigchange.com">arab.ismail@bigchange.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Prepared for Riverdale Build &amp; Construct · BigChange, Leeds · bigchange.com
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(e, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
